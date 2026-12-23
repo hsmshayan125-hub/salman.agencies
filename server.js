@@ -113,7 +113,7 @@ http.createServer(async (req, res) => {
     }
     const asset = /^\/assets\/([\w-]+\.(mp4|jpg|png))$/.exec(url);
     if (asset && authed) {
-      const file = fs.readFileSync(path.join(__dirname, 'assets', asset[1]));
+      const file = fs.readFileSync(path.join(__dirname,asset[1]));
       const type = { mp4: 'video/mp4', jpg: 'image/jpeg', png: 'image/png' }[asset[2]];
       const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
       const from = r ? +r[1] : 0, to = r && r[2] ? Math.min(+r[2], file.length - 1) : file.length - 1;
