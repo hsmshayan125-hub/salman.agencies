@@ -4637,7 +4637,7 @@ function video(){
  sx.className='vd';sx.innerHTML='<video playsinline autoplay></video><div class="bar"><button data-l="2">English</button><button data-l="1">Urdu</button><button data-l="s">Skip</button><button data-l="a">🔊</button></div>';
  const v=$('video',sx),a=$('[data-l=a]',sx);let done=false;
  const next=()=>{if(done)return;done=true;v.pause();sx.className='dk';sx.innerHTML='<img src="assets/image2.jpg" alt="GTech, founded by Zayan and Shayan">';setTimeout(()=>{sx.style.opacity=0;setTimeout(()=>sx.remove(),600)},3000)};
- const play=n=>{const C=window.VURL||(window.VURL={});v.src=C[n]||(C[n]=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.VID[n].split(',')[1]),c=>c.charCodeAt(0))],{type:'video/mp4'})));a.textContent=v.muted?'🔇':'🔊';sx.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==n));v.play().catch(e=>{if(e.name!=='NotAllowedError')return;v.muted=true;a.textContent='🔇';v.play().catch(()=>{})})};
+ const play=n=>{v.src=window.VID[n];a.textContent=v.muted?'🔇':'🔊';sx.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==n));v.play().catch(e=>{if(e.name!=='NotAllowedError')return;v.muted=true;a.textContent='🔇';v.play().catch(()=>{})})};
  v.onended=next;v.onerror=()=>{const m=sx.querySelector('.err')||document.createElement('p');m.className='err';m.style.color='#fff';m.textContent='Video nahin chal saki. File ko Chrome mein kholein, ya Skip dabayein.';v.after(m)};v.onclick=()=>{if(!v.muted)v.paused?v.play():v.pause()};
  sx.onclick=e=>{const l=e.target.dataset.l;if(!l&&v.muted){v.muted=false;a.textContent='🔊';v.play();return}if(l==='s')next();else if(l==='a'){v.muted=!v.muted;a.textContent=v.muted?'🔇':'🔊';v.play()}else if(l)play(l)};
  play(2);
