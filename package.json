@@ -1,0 +1,1 @@
+{"name":"salman-agencies","version":"1.0.0","private":true,"main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=22.13"},"dependencies":{"nodemailer":"^11.1.0"}}
